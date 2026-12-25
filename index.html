@@ -393,6 +393,8 @@ const ZH = {
 "Drug-induced liver injury": "藥物性肝損傷",
 "Hepatotoxicity": "肝毒性",
 "Translate": "翻譯",
+"Looking up the name on the label…": "正在查詢標示上的藥名…",
+"Found as {0}. Check the fields below against the package.": "查到了：{0}。請核對下方各欄與包裝是否一致。",
 "Serious bleeding": "嚴重出血",
 "Both raise bleeding risk, and pain relievers of this kind also injure the stomach lining.": "兩者都會增加出血風險，這類止痛藥還會傷胃黏膜。",
 "Ask the prescriber whether the combination is intended. Report black stools, unusual bruising or bleeding that will not stop.": "請問醫師是否刻意併用。若出現黑便、異常瘀青或止不住的出血，請盡快就醫。",
@@ -672,7 +674,18 @@ const ZH = {
 "Space them out.": "請錯開服用時間。",
 "Level can climb": "藥物濃度可能大增",
 "This medicine slows removal of the other one.": "此藥會減慢另一種藥的清除。",
-"Ask whether the dose needs a change.": "請問是否要調整劑量。"
+"Ask whether the dose needs a change.": "請問是否要調整劑量。",
+"Digoxin level can rise": "地高辛濃度可能上升",
+"Mirabegron can raise digoxin levels.": "米拉貝隆可能提高地高辛濃度。",
+"Ask whether a digoxin level check is due. Report nausea, yellow vision or a slow pulse.": "請問是否要驗地高辛血中濃度。若噁心、看東西偏黃或脈搏很慢，請就醫。",
+"Trouble emptying the bladder": "排尿困難",
+"Two bladder medicines together can make it hard to pass urine.": "兩種膀胱用藥併用可能使排尿困難。",
+"Sometimes prescribed together on purpose. Get help if you cannot pass urine.": "有時醫師會刻意併用。若尿不出來，請盡快就醫。",
+"Mirabegron can raise blood pressure.": "米拉貝隆可能使血壓上升。",
+"Check your blood pressure at home and share the numbers.": "請在家量血壓，並把數值告訴醫師。",
+"Heart rhythm medicine level can climb": "心律藥濃度可能大增",
+"This medicine can raise the level of the heart rhythm medicine.": "此藥可能提高心律藥的濃度。",
+"Ask whether an ECG or a dose change is needed.": "請問是否要做心電圖或調整劑量。"
 };
 /* ---------- Language: Traditional Chinese by default, English on request ---------- */
 let LANG = 'zh'; try { if (localStorage.getItem('medevents.lang') === 'en') LANG = 'en'; } catch {}
@@ -680,8 +693,8 @@ const T = (s, ...a) => { let x = LANG === 'zh' ? ZH[s] ?? s : s; a.forEach((v, i
 const SEP = () => LANG === 'zh' ? '、' : ', ';
 
 /* Traditional to simplified, only the characters used in drug names */
-const T2S = `乾干亞亚佈布來来侖仑偽伪備备傷伤僞伪億亿優优兒儿內内凈净凱凯別别剋克剛刚創创劑剂勞劳參参單单嗎吗噁恶噠哒噴喷噸吨噹当囌苏囑嘱國国壓压壞坏奧奥學学實实寧宁專专對对峯峰島岛崗岗崙仑巰巯幹干庫库強强彆别彌弥復复悅悦惡恶愛爱態态憂忧憶忆應应懞蒙捨舍摺折撲扑擊击擴扩時时朮术棗枣楊杨榦干樂乐標标樞枢樸朴檸柠歐欧歸归殻壳殼壳氫氢氾泛汎泛決决洩泄淨净準准滅灭潑泼潰溃澤泽澱淀濛蒙濱滨瀉泻瀰弥烏乌無无煙烟熱热爾尔狀状獨独瑪玛環环瓊琼畢毕異异當当痠酸癒愈癥症癲癫盞盏盤盘盧卢矇蒙硃朱祿禄穩稳簽签籤签約约紅红納纳純纯紛纷紮扎細细絞绞絡络絲丝綠绿維维緑绿緩缓縴纤纈缬纖纤羅罗羣群羥羟翹翘聖圣脈脉腎肾腦脑腸肠膠胶臟脏荊荆華华菸烟萊莱萬万葉叶葯药蒼苍蔘参薑姜藍蓝藥药蘇苏蘋苹蘭兰處处號号術术衕同衚胡衛卫裏里補补裡里複复規规託托註注誌志諾诺讚赞貝贝貫贯賴赖賽赛贊赞軟软連连週周達达遠远適适邁迈鄰邻醣糖醫医釋释鈉钠鈎钩鈣钙鈦钛鈴铃鈷钴鉀钾鉤钩銀银銨铵銳锐鋁铝鋅锌鋭锐鋰锂鋼钢錠锭鎂镁鏇旋鐵铁門门開开閤合闆板關关陳陈雙双離离雲云靈灵靜静鞦秋韆千韋韦順顺頭头顆颗風风飛飞餬糊馬马驍骁髒脏體体鬆松鬍胡魚鱼魯鲁鳴鸣鹼碱鹽盐麥麦麯曲麴曲黃黄黴霉鼕冬齊齐龍龙衹只痠酸`;
-const S2T = `对對扑撲热熱诺諾宁寧灵靈杨楊双雙来來乐樂万萬适適异異华華迈邁达達毕畢赛賽钠鈉维維无無红紅麦麥纯純贝貝罗羅齐齊络絡脉脈优優悦悅尔爾压壓赖賴开開亚亞缬纈稳穩奥奧库庫内內体體氢氫纳納离離泄洩钾鉀补補龙龍脏髒决決绞絞单單钢鋼刚剛爱愛哒噠鲁魯玛瑪岛島时時锐銳苹蘋禄祿欧歐净淨静靜赞贊纤纖状狀巯巰忧憂复復兰蘭释釋吨噸环環锂鋰仑侖劳勞喷噴马馬莱萊癫癲忆憶丝絲吗嗎羟羥伪偽黄黃碱鹼肾腎顺順铵銨卫衛溃潰铝鋁镁鎂钙鈣柠檸铁鐵剂劑锌鋅叶葉钴鈷弥彌坏壞琼瓊枢樞头頭霉黴强強灭滅恶惡烟煙韦韋纷紛泼潑别別鸣鳴飞飛骁驍滨濱凯凱缓緩亿億泽澤击擊卢盧专專创創邻鄰银銀参參药藥当當归歸贯貫连連翘翹圣聖约約鱼魚绿綠乌烏盐鹽伤傷风風儿兒号號扩擴岗崗盏盞盘盤脑腦术術苍蒼枣棗陈陳实實壳殼朴樸门門荆荊独獨细細蓝藍泻瀉远遠钩鉤铃鈴关關淀澱胶膠钛鈦规規态態备備锭錠颗顆肠腸苏蘇国國准準标標签籤应應医醫嘱囑学學处處软軟领領发發饮飲贮貯预預疗療`;
+const T2S = `乾干亞亚佈布來来侖仑偽伪備备傷伤僞伪億亿優优兒儿內内凈净凱凯別别剋克剛刚創创劑剂勞劳參参單单嗎吗噁恶噠哒噴喷噸吨噹当囌苏囑嘱國国壓压壞坏奧奥學学實实寧宁專专對对峯峰島岛崗岗崙仑巰巯幹干庫库強强彆别彌弥復复悅悦惡恶愛爱態态憂忧憶忆應应懞蒙捨舍摺折撲扑擊击擴扩時时朮术東东棗枣楊杨榦干樂乐標标樞枢樸朴檸柠歐欧歸归殻壳殼壳氫氢氾泛汎泛決决洩泄淨净準准滅灭潑泼潰溃澤泽澱淀濛蒙濱滨瀉泻瀰弥烏乌無无煙烟熱热爾尔狀状獨独瑪玛環环瓊琼畢毕異异當当痠酸癒愈癥症癲癫盞盏盤盘盧卢矇蒙硃朱祿禄穩稳簽签籤签約约紅红納纳純纯紛纷紮扎細细絞绞絡络絲丝綠绿維维緑绿緩缓縴纤纈缬纖纤羅罗羣群羥羟翹翘聖圣脈脉腎肾腦脑腸肠膠胶膽胆臟脏荊荆華华菸烟萊莱萬万葉叶葯药蒼苍蔘参薑姜藍蓝藥药蘇苏蘋苹蘭兰處处號号術术衕同衚胡衛卫裏里補补裡里複复規规託托註注誌志諾诺讚赞貝贝貫贯賴赖賽赛贊赞軟软連连週周達达遠远適适邁迈鄰邻醣糖醫医釋释鈉钠鈎钩鈣钙鈦钛鈴铃鈷钴鉀钾鉤钩銀银銨铵銳锐鋁铝鋅锌鋭锐鋰锂鋼钢錠锭鎂镁鏇旋鐵铁門门開开閤合闆板關关陳陈雙双離离雲云靈灵靜静鞦秋韆千韋韦順顺頭头顆颗風风飛飞餬糊馬马驍骁髒脏體体鬆松鬍胡魚鱼魯鲁鳴鸣鹼碱鹽盐麥麦麯曲麴曲黃黄黴霉鼕冬齊齐龍龙衹只痠酸`;
+const S2T = `对對扑撲热熱诺諾宁寧灵靈杨楊双雙来來乐樂万萬适適异異华華迈邁达達毕畢赛賽钠鈉维維无無红紅麦麥纯純贝貝罗羅齐齊络絡脉脈优優悦悅尔爾压壓赖賴开開亚亞缬纈稳穩奥奧库庫内內体體氢氫纳納离離泄洩钾鉀补補龙龍脏髒决決绞絞单單钢鋼刚剛爱愛哒噠鲁魯玛瑪岛島时時锐銳苹蘋禄祿欧歐净淨静靜赞贊纤纖状狀巯巰忧憂复復兰蘭释釋吨噸环環锂鋰仑侖劳勞喷噴马馬莱萊癫癲忆憶丝絲吗嗎羟羥伪偽黄黃碱鹼肾腎顺順铵銨卫衛溃潰铝鋁镁鎂钙鈣柠檸铁鐵剂劑锌鋅叶葉钴鈷弥彌坏壞琼瓊枢樞头頭霉黴强強灭滅恶惡烟煙韦韋纷紛泼潑别別鸣鳴飞飛骁驍滨濱凯凱缓緩亿億泽澤击擊卢盧专專创創邻鄰胆膽东東银銀参參药藥当當归歸贯貫连連翘翹圣聖约約鱼魚绿綠乌烏盐鹽伤傷风風儿兒号號扩擴岗崗盏盞盘盤脑腦术術苍蒼枣棗陈陳实實壳殼朴樸门門荆荊独獨细細蓝藍泻瀉远遠钩鉤铃鈴关關淀澱胶膠钛鈦规規态態备備锭錠颗顆肠腸苏蘇国國准準标標签籤应應医醫嘱囑学學处處软軟领領发發饮飲贮貯预預疗療`;
 
 /* ---------- Drug dictionary ----------
    One ingredient per line:  id ; flags ; English names ; Chinese names
@@ -1006,6 +1019,83 @@ triprolidine;sed achol;;曲普利啶
 brompheniramine;sed achol;;溴苯那敏
 dexchlorpheniramine;sed achol;;右氯苯那敏
 carbinoxamine;sed achol;;卡比沙明
+mirabegron;inh2d6;betmiga,myrbetriq;米拉贝隆,贝坦利
+vibegron;;gemtesa;维贝格龙
+tolterodine;achol;detrol;托特罗定
+fesoterodine;achol;toviaz;非索罗定
+darifenacin;achol;enablex;达非那新
+trospium;achol;sanctura;曲司氯铵
+propiverine;achol;;丙哌维林
+flavoxate;achol;;黄酮哌酯
+dutasteride;;avodart;度他雄胺
+silodosin;alpha lowbp s3a4;rapaflo,urief;赛洛多辛
+alfuzosin;alpha lowbp qt s3a4;uroxatral,xatral;阿夫唑嗪
+desmopressin;;ddavp,minirin;去氨加压素
+bethanechol;;urecholine;氨甲酰甲胆碱
+nebivolol;bb lowbp;bystolic;奈必洛尔
+azilsartan;arb highk lowbp;edarbi;阿齐沙坦
+lercanidipine;dhp lowbp s3a4;zanidip;乐卡地平
+ivabradine;s3a4;corlanor,procoralan;伊伐布雷定
+ranolazine;qt s3a4;ranexa;雷诺嗪
+saxagliptin;s3a4;onglyza;沙格列汀
+alogliptin;;nesina;阿格列汀
+vildagliptin;;galvus;维格列汀
+vortioxetine;sero bleed;trintellix,brintellix;伏硫西汀
+imipramine;tca sero achol sed qt;tofranil;丙米嗪
+nortriptyline;tca sero achol sed qt;pamelor;去甲替林
+doxepin;tca sero achol sed;silenor;多塞平
+lurasidone;sed s3a4;latuda;鲁拉西酮
+paliperidone;sed qt;invega;帕利哌酮
+sulpiride;sed qt;;舒必利
+chlorpromazine;sed achol qt;;氯丙嗪
+memantine;;namenda,ebixa;美金刚
+rivastigmine;achei;exelon;利斯的明
+galantamine;achei;razadyne;加兰他敏
+ropinirole;sed lowbp;requip;罗匹尼罗
+pramipexole;sed lowbp;mirapex;普拉克索
+entacapone;;comtan;恩他卡朋
+lacosamide;sed;vimpat;拉科酰胺
+flunarizine;sed;;氟桂利嗪
+cinnarizine;sed;;桂利嗪
+betahistine;;;倍他司汀
+dimenhydrinate;sed achol;dramamine;茶苯海明
+meclizine;sed achol;antivert;美克洛嗪
+mefenamic acid;nsaid bleed kidney;ponstel;甲芬那酸
+piroxicam;nsaid bleed kidney;feldene;吡罗昔康
+etodolac;nsaid bleed kidney;lodine;依托度酸
+nabumetone;nsaid bleed kidney;relafen;萘丁美酮
+ketoprofen;nsaid bleed kidney;;酮洛芬
+sulindac;nsaid bleed kidney;;舒林酸
+tapentadol;opioid sed sero;nucynta;他喷他多
+sumatriptan;sero;imitrex;舒马曲坦
+methocarbamol;sed;robaxin;美索巴莫
+chlorzoxazone;sed;;氯唑沙宗
+probenecid;;;丙磺舒
+benzbromarone;liver;;苯溴马隆
+raloxifene;;evista;雷洛昔芬
+tranexamic acid;;lysteda;氨甲环酸
+entecavir;;baraclude;恩替卡韦
+tenofovir;kidney;viread;替诺福韦
+dexlansoprazole;ppi;dexilant;右兰索拉唑
+misoprostol;;cytotec;米索前列醇
+prochlorperazine;sed achol qt;compazine;丙氯拉嗪
+granisetron;qt sero;kytril;格拉司琼
+hyoscine butylbromide;achol;buscopan;丁溴东莨菪碱
+dicyclomine;achol;bentyl;双环维林
+mesalamine;;mesalazine,pentasa;美沙拉嗪
+hydrocortisone;steroid;cortef;氢化可的松
+betamethasone;steroid;;倍他米松
+leflunomide;liver marrow;arava;来氟米特
+sulfasalazine;liver marrow;azulfidine;柳氮磺吡啶
+tofacitinib;marrow s3a4;xeljanz;托法替布
+afatinib;;gilotrif,giotrif;阿法替尼
+sorafenib;tki3a4 bleed;nexavar;索拉非尼
+lenvatinib;qt;lenvima;仑伐替尼
+nilotinib;tki3a4 tkiacid qt;tasigna;尼洛替尼
+bicalutamide;;casodex;比卡鲁胺
+apalutamide;inducer seizure;erleada;阿帕他胺
+exemestane;;aromasin;依西美坦
+ipratropium;;atrovent;异丙托溴铵
 ginkgo;herbbleed bleed;ginkgo biloba;银杏叶,银杏,金纳多
 danshen;herbbleed bleed danshen;salvia miltiorrhiza;丹参
 notoginseng;herbbleed bleed;panax notoginseng,sanqi;三七,血塞通,血栓通,云南白药
@@ -1188,6 +1278,11 @@ const RULES = [
 ['metro','lithium',2,'Lithium build-up','Metronidazole can raise lithium levels.','Ask about a lithium level.'],
 ['fexo','cation',1,'Take apart','Aluminum and magnesium antacids lower fexofenadine absorption.','Space them out.'],
 ['s3a4','inh3a4',2,'Level can climb','This medicine slows removal of the other one.','Ask whether the dose needs a change.'],
+['dig','mirabegron',2,'Digoxin level can rise','Mirabegron can raise digoxin levels.','Ask whether a digoxin level check is due. Report nausea, yellow vision or a slow pulse.'],
+['mirabegron|vibegron','oxybutynin|solifenacin|tolterodine|fesoterodine|darifenacin|trospium|propiverine|flavoxate',2,'Trouble emptying the bladder','Two bladder medicines together can make it hard to pass urine.','Sometimes prescribed together on purpose. Get help if you cannot pass urine.'],
+['mirabegron','acei|arb|arni|dhp|bb|thz|ndhp|loop|ksp',1,'Blood pressure can rise','Mirabegron can raise blood pressure.','Check your blood pressure at home and share the numbers.'],
+['flecainide|s2d6','inh2d6',2,'Heart rhythm medicine level can climb','This medicine can raise the level of the heart rhythm medicine.','Ask whether an ECG or a dose change is needed.'],
+['metoprolol|tca','inh2d6',2,'Level can climb','This medicine slows removal of the other one.','Ask whether the dose needs a change.'],
 ];
 
 /* ---------- Side effects that add up when 2 or more medicines share them ---------- */
@@ -1874,17 +1969,21 @@ function parseLabel(lines) {
   const ing = sec(head, '\n') || sec(each, '\n');
   if (ing) { out.parts = splitParts(ing); const ids = [...new Set(out.parts.flatMap(partIds))]; if (ids.length) out.ingredients = ids.map(showName).join(SEP()); }
   const skip = /成份|成分|辅料|禁忌|注意|相互作用|不良|适应|適應|功能|主治|用于|用於|generic for|interact|allerg/i, at = all.search(/[【\[]?(?:主要|有效|活性)?(?:成份|成分)|每\s*(?:膠囊|胶囊|錠|锭|粒|片|包)\s*(?:中)?\s*含/);
-  const named = lines.find(l => /^(?:药名|藥名|品名|药品名称|藥品名稱|通用名称?|商品名)\s*[:：]/.test(l) && findNames(l, { loose: true }).length);
+  const nameLines = lines.filter(l => /^(?:[药藥]\s*名|品\s*名|[药藥]品名[称稱]|通用名[称稱]?|商品名|學名|学名)\s*[:：]\s*\S/.test(l)), named = nameLines.find(l => findNames(l, { loose: true }).length);
   let pos = 0; const body = lines.filter(l => { const ok = at < 0 || pos < at; pos += l.length + 1; return ok && !skip.test(l); });
   const known = named || body.find(l => findNames(l, { loose: true }).length);
   // an unknown product with an ingredient list: use the product title, never an ingredient, as its name
-  const heading = !known && ing && (body.find(l => /(膠囊|胶囊|錠|锭|片|顆粒|颗粒|丸|散|液|糖漿|糖浆|膏|粉|tablets?|capsules?|syrup)\s*$/i.test(l)) || body.find(l => CJK.test(l))); if (heading) out.drug = heading.slice(0, 40);
+  const heading = !known && ing && (body.find(l => /(膠囊|胶囊|錠|锭|片|顆粒|颗粒|丸|散|液|糖漿|糖浆|膏|粉|tablets?|capsules?|syrup)\s*$/i.test(l)) || body.find(l => CJK.test(l)));
+  if (!known) out.cands = candidates(nameLines, lines);
+  if (heading) out.drug = heading.slice(0, 40);
   const line = known || !heading && lines.find(l => findNames(l, { loose: true }).length);
   if (line) { const val = line.replace(/^[^:：]{1,6}[:：]\s*/, ''), clean = val.replace(new RegExp(`\\s*\\d+(?:\\.\\d+)?\\s*${UNIT}.*$`, 'i'), '').trim(), hit = findNames(line, { loose: true })[0];
     out.drug = clean.length <= 40 && findNames(clean).length ? clean : hit.label; }
+  if (!out.drug && nameLines[0]) out.drug = beforeDose(nameLines[0].replace(/^[^:：]*[:：]\s*/, '')).slice(0, 60);
   const str = new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(${UNIT})(?:\\s*/\\s*(?:\\d+(?:\\.\\d+)?)?\\s*${UNIT})?`, 'i'), spec = sec(/规格|規格/);
   out.strength = ((line && line.match(str)) || spec.match(str) || !heading && body.map(l => l.match(str)).find(Boolean) || [''])[0].trim();
-  out.directions = sec(/(?:用法用量|用法|用量)(?=[】\]:：])/) || (lines.filter(l => /^(take|apply|inhale|use|inject|instill|place|chew|dissolve)\s*\w/i.test(l))[0] || '');
+  const how = lines.find(l => /(?:每|一)\s*[日天]\s*[一二三四五六\d]*\s*次|每\s*\d+\s*(?:小時|小时)|每次\s*[\d.一二兩两半]+\s*(?:錠|锭|粒|片|顆|包|毫升)/.test(l));
+  out.directions = how && !/[【\[]/.test(all) ? how.replace(/^(?:用法|用量|用法用量|用法\/用量)\s*[:：]\s*/, '') : sec(/(?:用法用量|用法|用量)(?=[】\]:：])/) || (lines.filter(l => /^(take|apply|inhale|use|inject|instill|place|chew|dissolve)\s*\w/i.test(l))[0] || '');
   return out;
 }
 /* The reader sometimes returns a simplified character in a traditional label. Fix those only when the label is clearly traditional. */
@@ -1895,8 +1994,20 @@ function splitParts(text) {
   return [...new Set(text.split(/辅料|輔料|賦形劑|赋形剂|inactive/i)[0].replace(/[(（][^)）]*[)）]/g, '').replace(new RegExp('\\s*\\d+(?:\\.\\d+)?\\s*' + unit, 'gi'), '\n').split(/[、丶,，;；。\n]+|\s{2,}/)
     .map(x => x.replace(/^.*?(?:含有|含|为|為|是)\s*[:：]?\s*/, '').replace(/^[\s:：.·]+|[\s:：.]+$/g, '').replace(/等$/, '')).filter(x => x.length > 1 && x.length < 60))];
 }
+const beforeDose = l => l.replace(new RegExp(`\\s*\\d+(?:\\.\\d+)?\\s*${UNIT}.*$`, 'i'), '').trim();
+/* Likely names on a label with no known medicine: the words just before a strength, or on the name line.
+   Only these words are ever looked up online, so a patient or pharmacist name is not sent. */
+const NOT_NAMES = /^(tablets?|capsules?|caplets?|extended|release|prolonged|film|coated|drug|name|dose|each|contains?|take|total|weight|qty|content|strength|sodium|potassium|hydrochloride|oral|solution|injection|cream)$/i;
+function candidates(nameLines, lines) {
+  const n = new Map(), dose = new RegExp(`\\d+(?:\\.\\d+)?\\s*${UNIT}`, 'i');
+  for (const l of [...nameLines.map(x => x.replace(/^[^:：]*[:：]\s*/, '')), ...lines.flatMap(x => x.split(/\s{2,}/)).filter(x => dose.test(x) && !nameLines.some(k => k.includes(x)))]) {
+    const t = beforeDose(l); for (const w of t.match(/[A-Za-z][A-Za-z-]{4,}/g) || []) if (!NOT_NAMES.test(w)) n.set(w.toLowerCase(), (n.get(w.toLowerCase()) || 0) + 1);
+    const z = t.match(/[\u4e00-\u9fff]{3,}/)?.[0].replace(/(?:持續性|持续性|長效|长效|緩釋|缓释|膜衣|腸溶|肠溶|藥效|药效)+.*$/, '').replace(/(?:錠|锭|膠囊|胶囊|片|顆粒|颗粒)$/, ''); if (z?.length > 1 && !/成人|兒童|儿童|每|含|次/.test(z)) n.set(z, (n.get(z) || 0) + 1);
+  }
+  return [...n].sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 8);
+}
 const EXTRACT = /(?:流浸膏|浸膏粉?|提取物|萃取物|抽出物|粉末|粉)$/;
-const partIds = x => { const l = findNames(x, { loose: true }); return (l.length ? l : findNames(norm(x).replace(EXTRACT, ''))).flatMap(h => h.ids); };
+const partIds = x => { if (ING.has(x)) return [x]; const l = findNames(x, { loose: true }); return (l.length ? l : findNames(norm(x).replace(EXTRACT, ''))).flatMap(h => h.ids); };
 /* One character off a known Chinese name, such as a misread 鹼. Only ever offered as a question. */
 function nearName(text) {
   const w = [...zhCore(text).replace(SALT_ZH, '')]; if (w.length < 4) return null; const ids = new Set();
@@ -1931,9 +2042,20 @@ function showFound(p) {
       const val = m?.ids?.join(', ') || m?.suggest; if (val && name !== p.drug) { const b = h('button', { type: 'button', onclick: () => { addPart(b, val, name); tag.textContent = T('Will be checked'); tag.className = 'chip'; } }, 'Add to ingredients'); row.append(b); } else if (m?.ids) { tag.textContent = T('Will be checked'); tag.className = 'chip'; showKnown(); }
     }).catch(() => { if (mine === foundJob) { en.textContent = T('Could not look up'); links.replaceChildren(searchLinks(name, '')); } });
   }
-  if (extra.length && !$('f_notes').value) $('f_notes').value = notes();
+  if (extra.length && !p.guess && !$('f_notes').value) $('f_notes').value = notes();
 }
-function fillFrom(lines) { const p = parseLabel(lines); for (const k of COLS) if (p[k]) $('f_' + k).value = p[k]; showKnown(); showFound(p); $('trAll').href = 'https://translate.google.com/?sl=auto&tl=' + (LANG === 'zh' ? 'zh-TW' : 'en') + '&op=translate&text=' + encodeURIComponent(lines.join('\n').slice(0, 1800)); if (!p.drug) { $('rawBox').open = true; $('ocrMsg').textContent = T('No known medicine name found. Pick the name from the text and type it below.'); } }
+/* No known name: look the candidates up, and fill the form with the first one a drug database recognizes. */
+async function identify(p) {
+  const mine = foundJob; $('ocrMsg').textContent = T('Looking up the name on the label…');
+  for (const c of p.cands) {
+    let m; try { m = await lookupName(c); } catch { continue; } if (mine !== foundJob) return;
+    if (!m?.ids) continue;
+    $('f_ingredients').value = m.ids.map(i => ING.has(i) ? showName(i) : i).join(SEP()); m.ids.forEach(i => { if (!ING.has(i)) addIng(i); }); if (!$('f_drug').value) $('f_drug').value = title(c);
+    showKnown(); showFound({ drug: $('f_drug').value, ingredients: $('f_ingredients').value, guess: true, parts: m.ids }); $('ocrMsg').textContent = T('Found as {0}. Check the fields below against the package.', m.ids.map(title).join(SEP())); return;
+  }
+  $('rawBox').open = true; $('ocrMsg').textContent = T('No known medicine name found. Pick the name from the text and type it below.');
+}
+function fillFrom(lines) { const p = parseLabel(lines); for (const k of COLS) if (p[k]) $('f_' + k).value = p[k]; showKnown(); showFound(p.cands?.length && !p.ingredients ? { drug: p.drug, guess: true, parts: p.cands.filter(c => !norm(p.drug || '').includes(norm(c))) } : p); $('trAll').href = 'https://translate.google.com/?sl=auto&tl=' + (LANG === 'zh' ? 'zh-TW' : 'en') + '&op=translate&text=' + encodeURIComponent(lines.join('\n').slice(0, 1800)); if (S.online && p.cands?.length && !p.ingredients) identify(p); else if (!p.drug) { $('rawBox').open = true; $('ocrMsg').textContent = T('No known medicine name found. Pick the name from the text and type it below.'); } }
 
 $('sheetForm').onsubmit = e => { e.preventDefault(); openSheet(); };
 $('openFile').onclick = () => $('file').click(); $('openPhoto').onclick = () => $('photo').click(); $('typeOne').onclick = () => edit(); $('print').onclick = () => print();

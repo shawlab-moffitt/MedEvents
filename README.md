@@ -30,8 +30,8 @@ A Google Sheet must be shared as "Anyone with the link", and the page can only r
 
 ## How it checks
 
-1. **Built-in dictionary and rules.** About 330 ingredients, common Chinese products, and 107 rules. These work offline.
-2. **Name lookup.** Unknown names go to RxNorm. Unknown Chinese names go through Chinese Wikipedia first. The page asks you to confirm these matches.
+1. **Built-in dictionary and rules.** About 410 ingredients, common Chinese products, and 112 rules. These work offline.
+2. **Name lookup.** If a photo shows no known medicine, the words next to the strength are looked up for you. Unknown names go to RxNorm. Unknown Chinese names go through Chinese Wikipedia first. The page asks you to confirm these matches.
 3. **FDA labels.** openFDA label text is searched for each pair, and the matching passage is shown with a link to DailyMed.
 4. **Side effect reports.** The reactions most often reported to the FDA. These are counts of reports, not rates or proof of cause.
 
