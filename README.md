@@ -8,7 +8,7 @@ It is a list of questions for a pharmacist. It is not medical advice, and "nothi
 
 ## Put it online
 
-1. Add `index.html` and `MedEvents_Template.xlsx` to a GitHub repository.
+1. Add `index.html`, `tw_products.txt` and `MedEvents_Template.xlsx` to a GitHub repository.
 2. In the repository, open Settings, then Pages. Choose "Deploy from a branch", then your main branch and the root folder.
 3. Open the address GitHub gives you. There is no build step, server, account or API key.
 
@@ -30,10 +30,11 @@ A Google Sheet must be shared as "Anyone with the link", and the page can only r
 
 ## How it checks
 
-1. **Built-in dictionary and rules.** About 410 ingredients, common Chinese products, and 112 rules. These work offline.
-2. **Name lookup.** If a photo shows no known medicine, the words next to the strength are looked up for you. Unknown names go to RxNorm. Unknown Chinese names go through Chinese Wikipedia first. The page asks you to confirm these matches.
-3. **FDA labels.** openFDA label text is searched for each pair, and the matching passage is shown with a link to DailyMed.
-4. **Side effect reports.** The reactions most often reported to the FDA. These are counts of reports, not rates or proof of cause.
+1. **Built-in dictionary and rules.** About 555 ingredients, common Chinese products, and 116 rules. These work offline.
+2. **Taiwan FDA product list.** `tw_products.txt` holds about 16,000 current products with their official ingredients. A photo is matched by the license number on the box (such as 衛部藥輸字第026216號), by the insurance code on a pharmacy bag (such as BC26216100), or by brand name. Typed names and sheet rows use it too. When the label lists an ingredient that the official entry lacks, both are kept.
+3. **Name lookup.** If a photo shows no known medicine, the words next to the strength are looked up for you. Unknown names go to RxNorm. Unknown Chinese names go through Chinese Wikipedia first. The page asks you to confirm these matches.
+4. **FDA labels.** openFDA label text is searched for each pair, and the matching passage is shown with a link to DailyMed.
+5. **Side effect reports.** The reactions most often reported to the FDA. These are counts of reports, not rates or proof of cause.
 
 After a photo, every name and ingredient on the label is listed with its English name and links to translate it or search it. Herbs and fillers come from a built-in glossary and are translated but not checked. When one character looks misread, the page suggests the likely ingredient and waits for you to confirm.
 
@@ -53,6 +54,10 @@ Anything it cannot recognize is listed as "Not checked".
 
 The list is stored only in the browser, unencrypted. Photos are read on the device and never uploaded. With lookups on, medicine names go to openFDA, RxNorm and Chinese Wikipedia. The translate and search links send that text to Google, Wikipedia, PubMed or DailyMed only when tapped. The first photo downloads the label reader, about 21 MB, from jsDelivr.
 
+## Updating the Taiwan list
+
+The list was built on 25 December 2026 from the Taiwan FDA license dataset (https://data.gov.tw/dataset/9122), which is updated weekly. Cancelled licenses, raw materials and products only doctors administer are left out. New products will be missing until the file is rebuilt.
+
 ## Adding a medicine or rule
 
 Edit `index.html`. Search for `const DRUGS` and add a line:
@@ -63,4 +68,4 @@ Products with several ingredients are under `const COMBOS`, and interactions are
 
 ## Credits
 
-openFDA and RxNorm (US government, public). PP-OCRv4 and PP-OCRv5 models by PaddlePaddle (Apache 2.0), packaged by @gutenye/ocr-models (MIT) and pdfmarkdown-ppocrv5-models (Apache 2.0). ONNX Runtime Web (MIT). Traditional to simplified table derived from OpenCC (Apache 2.0).
+Product list: Taiwan Food and Drug Administration, Open Government Data License version 1.0. openFDA and RxNorm (US government, public). PP-OCRv4 and PP-OCRv5 models by PaddlePaddle (Apache 2.0), packaged by @gutenye/ocr-models (MIT) and pdfmarkdown-ppocrv5-models (Apache 2.0). ONNX Runtime Web (MIT). Traditional to simplified table derived from OpenCC (Apache 2.0).
