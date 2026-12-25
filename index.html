@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft);fo
 <footer><p><strong>This is a list of questions for your pharmacist, not a verdict.</strong> It knows common interactions, not all of them. It does not know your doses, kidney function, allergies or pregnancy. Nothing flagged does not mean safe. Never stop a prescribed medicine because of this page. For an overdose or poisoning in the US call 1-800-222-1222. In an emergency call 911 or your local number.</p>
 <p><strong>Privacy.</strong> Your list is saved only in this browser. Photos are read on this device and never uploaded. With lookups on, medicine names alone go to openFDA, RxNorm (US National Library of Medicine) and Chinese Wikipedia. Search and translate links send that text to the site you open.</p>
 <div class="row noprint"><label style="font-weight:400"><input type="checkbox" id="online" style="width:auto;min-height:0;margin:0 6px 0 0"> Look up medicine names in public databases</label><button class="text" id="wipe">Erase everything saved here</button></div>
-<p>FDA labels and reports come from openFDA and are not validated for clinical use. Label reading uses PP-OCRv4 (Apache 2.0) with ONNX Runtime (MIT).</p></footer>
+<p>FDA labels and reports come from openFDA and are not validated for clinical use. Label reading uses PP-OCRv4 and v5 (Apache 2.0) with ONNX Runtime (MIT).</p></footer>
 </div>
 <dialog id="editor" aria-labelledby="edTitle"><form id="edForm" method="dialog">
   <div class="row between"><h2 id="edTitle">Add a medicine</h2><button type="button" id="edClose">Cancel</button></div>
@@ -103,7 +103,7 @@ const ZH = {
 "Your list is saved only in this browser. Photos are read on this device and never uploaded. With lookups on, medicine names alone go to openFDA, RxNorm (US National Library of Medicine) and Chinese Wikipedia. Search and translate links send that text to the site you open.": "藥單只存在這個瀏覽器。照片只在此裝置上辨識，不會上傳。開啟查詢時，只有藥名和成分名會送到 openFDA、RxNorm（美國國家醫學圖書館）和中文維基百科。點選搜尋或翻譯連結時，該段文字會送到您開啟的網站。",
 "Look up medicine names in public databases": "用公開資料庫查詢藥名",
 "Erase everything saved here": "清除此處儲存的所有資料",
-"FDA labels and reports come from openFDA and are not validated for clinical use. Label reading uses PP-OCRv4 (Apache 2.0) with ONNX Runtime (MIT).": "FDA 仿單與通報資料來自 openFDA，未經臨床驗證。文字辨識使用 PP-OCRv4（Apache 2.0）與 ONNX Runtime（MIT）。",
+"FDA labels and reports come from openFDA and are not validated for clinical use. Label reading uses PP-OCRv4 and v5 (Apache 2.0) with ONNX Runtime (MIT).": "FDA 仿單與通報資料來自 openFDA，未經臨床驗證。文字辨識使用 PP-OCRv4 與 v5（Apache 2.0）與 ONNX Runtime（MIT）。",
 "Add a medicine": "新增藥物",
 "Edit medicine": "編輯藥物",
 "Cancel": "取消",
@@ -1279,6 +1279,8 @@ for (const line of DRUGS.trim().split('\n')) {
 }
 for (const line of COMBOS.trim().split('\n')) { const [names, ids] = line.split('='); for (const n of names.split(',')) addAlias(n, ids.split(','), n); }
 for (const id in TW_NAME) if (ING.has(id)) addAlias(([...TW_NAME[id]].length < 3 ? '=' : '') + TW_NAME[id], [id], TW_NAME[id]);
+/* Readers sometimes drop 醯, so 乙醯胺酚 arrives as 乙胺酚. Accept names with that character missing. */
+{ const have = new Set(ALIASES.map(a => a.text)); for (const a of [...ALIASES]) { const t = a.text.replace(/酰/g, ''); if (a.zh && t !== a.text && [...t].length > 2 && !have.has(t)) { have.add(t); ALIASES.push({ ...a, text: t }); } } }
 ALIASES.sort((a, b) => b.text.length - a.text.length);
 
 /* Finds every known medicine in a piece of text. Longest names win, so 泰诺林 is never read as 泰诺. */
@@ -1568,10 +1570,11 @@ function checkAll(meds) {
   return { items, ids, cross, keys, pairs: [...cards.values()].sort((x, y) => y.level - x.level), stacks: stacks.sort((x, y) => y.level - x.level), food };
 }
 
-/* ---------- Label reading (PP-OCRv4 models, run on this device with ONNX Runtime) ---------- */
+/* ---------- Label reading (PP-OCRv4 finds the lines and PP-OCRv5 reads them, run on this device with ONNX Runtime) ---------- */
 const OCR = (() => {
   const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
   const MOD = 'https://cdn.jsdelivr.net/npm/@gutenye/ocr-models@1.4.2/assets/';
+  const REC = 'https://cdn.jsdelivr.net/npm/pdfmarkdown-ppocrv5-models@1.0.0/recognition/';
   let ready = null;
 
   const loadScript = src => new Promise((ok, no) => {
@@ -1603,11 +1606,11 @@ const OCR = (() => {
       ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1;
       const [det, rec, keys] = await download([
         { url: MOD + 'ch_PP-OCRv4_det_infer.onnx', size: 4745517 },
-        { url: MOD + 'ch_PP-OCRv4_rec_infer.onnx', size: 10822323 },
-        { url: MOD + 'ppocr_keys_v1.txt', size: 26249 }], onProgress);
+        { url: REC + 'PP-OCRv5_mobile_rec_infer.onnx', size: 16559278 },
+        { url: REC + 'ppocrv5_dict.txt', size: 74014 }], onProgress);
       return {
         det: await ort.InferenceSession.create(det), rec: await ort.InferenceSession.create(rec),
-        keys: ['', ...new TextDecoder().decode(keys).replace(/\r/g, '').replace(/\n$/, '').split('\n'), ' ']
+        keys: new TextDecoder().decode(keys).replace(/\r/g, '').replace(/\n$/, '').split('\n')      // first entry is the blank, last is the space
       };
     })();
     ready.catch(() => { ready = null; });

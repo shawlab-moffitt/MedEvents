@@ -1,5 +1,7 @@
 # MedEvents
 
+**Open the app: https://shawlab-moffitt.github.io/MedEvents/**
+
 One web page that checks a medicine list for interactions, doubled ingredients and side effects that add up. It reads Google Sheets, Excel, CSV and photos of labels, in English and Chinese. The interface is in Traditional Chinese, with an English button at the top.
 
 It is a list of questions for a pharmacist. It is not medical advice, and "nothing flagged" does not mean safe.
@@ -49,7 +51,7 @@ Anything it cannot recognize is listed as "Not checked".
 
 ## Privacy
 
-The list is stored only in the browser, unencrypted. Photos are read on the device and never uploaded. With lookups on, medicine names go to openFDA, RxNorm and Chinese Wikipedia. The translate and search links send that text to Google, Wikipedia, PubMed or DailyMed only when tapped. The first photo downloads the label reader, about 16 MB, from jsDelivr.
+The list is stored only in the browser, unencrypted. Photos are read on the device and never uploaded. With lookups on, medicine names go to openFDA, RxNorm and Chinese Wikipedia. The translate and search links send that text to Google, Wikipedia, PubMed or DailyMed only when tapped. The first photo downloads the label reader, about 21 MB, from jsDelivr.
 
 ## Adding a medicine or rule
 
@@ -61,4 +63,4 @@ Products with several ingredients are under `const COMBOS`, and interactions are
 
 ## Credits
 
-openFDA and RxNorm (US government, public). PP-OCRv4 models by PaddlePaddle (Apache 2.0), packaged by @gutenye/ocr-models (MIT). ONNX Runtime Web (MIT). Traditional to simplified table derived from OpenCC (Apache 2.0).
+openFDA and RxNorm (US government, public). PP-OCRv4 and PP-OCRv5 models by PaddlePaddle (Apache 2.0), packaged by @gutenye/ocr-models (MIT) and pdfmarkdown-ppocrv5-models (Apache 2.0). ONNX Runtime Web (MIT). Traditional to simplified table derived from OpenCC (Apache 2.0).
