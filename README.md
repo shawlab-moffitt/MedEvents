@@ -30,7 +30,7 @@ A Google Sheet must be shared as "Anyone with the link", and the page can only r
 
 ## How it checks
 
-1. **Built-in dictionary and rules.** About 555 ingredients, common Chinese products, and 116 rules. These work offline.
+1. **Built-in dictionary and rules.** About 560 ingredients, common Chinese products, and 116 rules. These work offline.
 2. **Taiwan FDA product list.** `tw_products.txt` holds about 16,000 current products with their official ingredients. A photo is matched by the license number on the box (such as 衛部藥輸字第026216號), by the insurance code on a pharmacy bag (such as BC26216100), or by brand name. Typed names and sheet rows use it too. When the label lists an ingredient that the official entry lacks, both are kept.
 3. **Name lookup.** If a photo shows no known medicine, the words next to the strength are looked up for you. Unknown names go to RxNorm. Unknown Chinese names go through Chinese Wikipedia first. The page asks you to confirm these matches.
 4. **FDA labels.** openFDA label text is searched for each pair, and the matching passage is shown with a link to DailyMed.

@@ -718,7 +718,7 @@ const S2T = `对對扑撲热熱诺諾宁寧灵靈杨楊双雙来來乐樂万萬�
    Flags drive the rules below. To add a drug, add a line.                                                     */
 const DRUGS = `
 acetaminophen;liver;paracetamol,tylenol,panadol,apap;对乙酰氨基酚,扑热息痛,醋氨酚,乙酰胺酚,乙酰氨酚,泰诺林,必理通,必理痛,普拿疼,百服宁
-aspirin;ap bleed;acetylsalicylic acid,ecotrin,bayer aspirin;阿司匹林,阿斯匹灵,阿斯匹林,乙酰水杨酸,拜阿司匹灵,伯基
+aspirin;ap bleed;acetylsalicylic acid,ecotrin,bayer aspirin;阿司匹林,阿斯匹灵,阿斯匹林,乙酰水杨酸,拜阿司匹灵,伯基,阿斯匹宁
 ibuprofen;nsaid bleed kidney;advil,motrin,nurofen;布洛芬,芬必得,美林,伊布洛芬
 naproxen;nsaid bleed kidney;aleve,naprosyn;萘普生
 diclofenac;nsaid bleed kidney liver;voltaren,cataflam;双氯芬酸,扶他林,服他灵
@@ -897,10 +897,10 @@ cyclobenzaprine;sed achol sero;flexeril;环苯扎林
 tizanidine;sed lowbp tizanidine;zanaflex;替扎尼定
 baclofen;sed;lioresal;巴氯芬
 dextromethorphan;dxm sero;delsym,robitussin;右美沙芬
-pseudoephedrine;decong;sudafed;伪麻黄碱
+pseudoephedrine;decong;sudafed;伪麻黄碱,假麻黄碱,假麻黄素
 phenylephrine;decong;;去氧肾上腺素
 ephedra;decong;ephedrine,ma huang;麻黄碱,=麻黄
-chlorpheniramine;sed achol;chlorphenamine,chlor-trimeton;氯苯那敏,扑尔敏
+chlorpheniramine;sed achol;chlorphenamine,chlor-trimeton;氯苯那敏,扑尔敏,氯菲安明,氯芬尼拉明
 diphenhydramine;sed achol;benadryl;苯海拉明
 doxylamine;sed achol;unisom;多西拉敏
 promethazine;sed achol qt;phenergan;异丙嗪,非那根
@@ -936,7 +936,7 @@ magnesium;cation;=magnesium,magnesium hydroxide,magnesium carbonate,magnesium tr
 iron;cation;=iron,ferrous sulfate,ferrous fumarate,ferrous gluconate,iron supplement;硫酸亚铁,琥珀酸亚铁,富马酸亚铁,多糖铁,速力菲,=铁剂
 zinc;cation;=zinc,zinc sulfate,zinc gluconate;葡萄糖酸锌,=锌
 vitamin d;;=vitamin d,vitamin d3,cholecalciferol;维生素d3,=维生素d
-calcitriol;;rocaltrol;骨化三醇
+calcitriol;;rocaltrol;骨化三醇,活性维生素d3,活性维生素d
 folic acid;;=folate,folic acid;=叶酸,叶酸片
 vitamin b12;;cobalamin,mecobalamin,methylcobalamin;甲钴胺,弥可保,维生素b12
 vitamin c;;ascorbic acid;维生素c,抗坏血酸
@@ -960,8 +960,8 @@ mosapride;qt s3a4;;莫沙必利
 ciprofloxacin;quin qt cipro inh1a2;cipro;环丙沙星
 levofloxacin;quin qt;levaquin,cravit;左氧氟沙星,可乐必妥,左克
 moxifloxacin;quin qt;avelox;莫西沙星,拜复乐
-doxycycline;tet;vibramycin;多西环素,强力霉素
-minocycline;tet;minocin;米诺环素
+doxycycline;tet;vibramycin;多西环素,强力霉素,去氧羟四环素,去氧羟基四环素
+minocycline;tet;minocin;米诺环素,美诺四环素
 metronidazole;metro inh2c9;flagyl;甲硝唑,灭滴灵
 tinidazole;metro;;替硝唑
 sulfamethoxazole;inh2c9;;磺胺甲恶唑,磺胺甲噁唑
@@ -1024,7 +1024,7 @@ amphetamine;stim sero;adderall,dextroamphetamine,lisdexamfetamine,vyvanse;苯丙
 caffeine;caffeine;;咖啡因
 artificial bezoar;;;人工牛黄
 moroxydine;;;吗啉胍
-guaifenesin;;mucinex,guaiphenesin;愈创木酚甘油醚,愈创甘油醚
+guaifenesin;;mucinex,guaiphenesin;愈创木酚甘油醚,愈创甘油醚,愈创木酚甘油
 ethenzamide;bleed;;邻乙氧苯甲酰胺
 methylephedrine;decong;;甲基麻黄碱
 noscapine;;;那可丁,诺司卡品
@@ -1188,6 +1188,8 @@ nalidixic acid;quin;;萘啶酸
 pipemidic acid;quin;;吡哌酸
 norfloxacin;quin qt;noroxin;诺氟沙星
 ofloxacin;quin qt;;=氧氟沙星
+oxytetracycline;tet;;羟四环素,土霉素
+chlortetracycline;tet;;氯四环素,金霉素
 tetracycline;tet;;四环素
 ampicillin;penicillin;;氨苄西林
 cefaclor;;ceclor;头孢克洛
@@ -1259,6 +1261,9 @@ tolazamide;su lowglucose;;妥拉磺脲
 aprepitant;inh3a4mod;emend;阿瑞匹坦
 niraparib;marrow;zejula;尼拉帕利
 lorlatinib;tki3a4;lorbrena;洛拉替尼
+fludiazepam;benzo sed;;氟地西泮
+phenylpropanolamine;decong;norephedrine;苯丙醇胺
+salicylate;salicylate;sodium salicylate,choline salicylate,glycol salicylate,bismuth subsalicylate;水杨酸钠
 ginkgo;herbbleed bleed;ginkgo biloba;银杏叶,银杏,金纳多
 danshen;herbbleed bleed danshen;salvia miltiorrhiza;丹参
 notoginseng;herbbleed bleed;panax notoginseng,sanqi;三七,血塞通,血栓通,云南白药
@@ -1277,6 +1282,7 @@ polygonum multiflorum;liver;he shou wu,fo-ti;何首乌
 
 /* ---------- Products with several ingredients ---------- */
 const COMBOS = `
+普拿疼肌立=diclofenac
 感冒灵,999感冒灵,三九感冒灵=acetaminophen,chlorpheniramine,caffeine
 感康,快克,复方氨酚烷胺=acetaminophen,amantadine,caffeine,artificial bezoar,chlorpheniramine
 白加黑,氨酚伪麻美芬,美息伪麻=acetaminophen,pseudoephedrine,dextromethorphan,diphenhydramine
@@ -1517,6 +1523,11 @@ const TW_NAME = { acetaminophen:'乙醯胺酚', aspirin:'阿斯匹靈', nitrogly
 /* Translation only: herbs and fillers that often appear on Chinese labels. They are shown in English but not checked. */
 const GLOSSARY = `三叉苦=Melicope pteleifolia|岗梅=Ilex asprella|金盏银盘=Bidens biternata|薄荷油=Peppermint oil|薄荷脑=Menthol|薄荷=Mint|野菊花=Chrysanthemum indicum|菊花=Chrysanthemum|金银花=Honeysuckle flower|连翘=Forsythia fruit|黄芩=Scutellaria baicalensis|黄连=Coptis rhizome|黄柏=Phellodendron bark|黄芪=Astragalus root|黄耆=Astragalus root|柴胡=Bupleurum root|川芎=Ligusticum chuanxiong|白芍=White peony root|赤芍=Red peony root|芍药=Peony root|熟地黄=Prepared rehmannia root|地黄=Rehmannia root|白术=Atractylodes macrocephala|苍术=Atractylodes lancea|茯苓=Poria|桂枝=Cinnamon twig|肉桂=Cinnamon bark|杏仁=Apricot kernel|苦杏仁=Bitter apricot kernel|生姜=Fresh ginger|干姜=Dried ginger|大枣=Jujube|红枣=Jujube|半夏=Pinellia rhizome|陈皮=Dried tangerine peel|枳实=Immature bitter orange|枳壳=Bitter orange|厚朴=Magnolia bark|桔梗=Platycodon root|川贝母=Fritillaria cirrhosa|贝母=Fritillaria bulb|枇杷叶=Loquat leaf|五味子=Schisandra fruit|麦冬=Ophiopogon root|麦门冬=Ophiopogon root|葛根=Kudzu root|防风=Saposhnikovia root|荆芥=Schizonepeta|羌活=Notopterygium root|独活=Angelica pubescens root|白芷=Angelica dahurica root|细辛=Asarum|板蓝根=Isatis root|大青叶=Isatis leaf|鱼腥草=Houttuynia|蒲公英=Dandelion|石膏=Gypsum|知母=Anemarrhena rhizome|大黄=Rhubarb root|芒硝=Sodium sulfate|番泻叶=Senna leaf|山楂=Hawthorn fruit|山药=Chinese yam|泽泻=Alisma rhizome|牡丹皮=Moutan bark|山茱萸=Cornus fruit|枸杞子=Goji berry|枸杞=Goji berry|杜仲=Eucommia bark|牛膝=Achyranthes root|红花=Safflower|桃仁=Peach kernel|益母草=Motherwort|香附=Cyperus rhizome|木香=Aucklandia root|砂仁=Amomum fruit|酸枣仁=Sour jujube seed|远志=Polygala root|天麻=Gastrodia rhizome|钩藤=Uncaria|冰片=Borneol|樟脑=Camphor|麝香=Musk|牛黄=Bezoar|珍珠=Pearl|朱砂=Cinnabar (mercury sulfide)|雄黄=Realgar (arsenic sulfide)|附子=Aconite root (toxic)|川乌=Aconite root (toxic)|草乌=Aconite root (toxic)|马兜铃=Aristolochia fruit (toxic to kidneys)|关木通=Aristolochia stem (toxic to kidneys)|淀粉=Starch|玉米淀粉=Corn starch|蔗糖=Sucrose|蔗糖粉=Sucrose powder|乳糖=Lactose|糊精=Dextrin|甘露醇=Mannitol|硬脂酸镁=Magnesium stearate|滑石粉=Talc|微晶纤维素=Microcrystalline cellulose|明胶=Gelatin|二氧化钛=Titanium dioxide|阿斯巴甜=Aspartame|山梨醇=Sorbitol`;
 
+/* Other chemical forms of medicines already listed. Checked only when no name matches. */
+const FORMS = [[/acetylsalicylate/i,'aspirin'],[/aminosalicyl|thiosalicyl/i,null],[/salicylate/i,'salicylate'],[/glycyrrh/i,'licorice'],[/butylscopolamine/i,'hyoscine butylbromide'],[/scopolamine/i,'scopolamine'],[/scopolia/i,'belladonna'],[/isosorbide.{0,3}5.{0,3}mononitrate/i,'isosorbide mononitrate'],
+  [/clavulanic/i,'clavulanate'],[/cyclosporin\b/i,'cyclosporine'],[/ethinylestradiol/i,'ethinyl estradiol'],[/^(?:japanese )?angelica (?:radix|root|powder)/i,'dong quai'],[/theophyllinate/i,'theophylline'],[/\bferr(?:ous|ic)\b/i,'iron'],[/ephedra/i,'ephedra'],[/dihydroergotamine/i,'ergotamine'],[/isoniazide/i,'isoniazid'],[/dexketoprofen/i,'ketoprofen'],[/hydrochlorothiazide/i,'hydrochlorothiazide'],[/heparinoid/i,null]];
+const formIds = s => { const f = FORMS.find(([re]) => re.test(s)); return f?.[1] ? [f[1]] : []; };
+
 /* ---------- Recognising medicine names, English and Chinese ---------- */
 const ING = new Map(), ALIASES = [];
 const T2S_MAP = new Map(); for (let i = 0, a = [...T2S]; i < a.length; i += 2) T2S_MAP.set(a[i], a[i + 1]);
@@ -1567,10 +1578,13 @@ function resolve(med) {
   const ids = new Set(), unknown = [], take = (part, fallback) => {
     const hits = findNames(part), key = cleanName(part), own = hits.flatMap(h => h.ids), tw = TW.byEntry(part);
     // the official list wins when it adds to what the dictionary found, for example a cold remedy sold under a painkiller's brand
-    if (tw && own.every(i => tw.ids.includes(i))) { tw.ids.forEach(i => { if (!ING.has(i)) addIng(i); ids.add(i); }); return tw; }
+    // or when the whole Chinese name is that product
+    if (tw && (CJK.test(part) || own.every(i => tw.ids.includes(i)))) { tw.ids.forEach(i => { if (!ING.has(i)) addIng(i); ids.add(i); }); return tw; }
     const found = own.length ? own : REMOTE[key]?.ids || (TW.isExt(key) ? [key] : null);
     // a plain brand plus words like cold, flu or 感冒 usually means extra ingredients
     if (hits.length === 1 && hits[0].ids.length === 1 && EXTENDED.test(norm(part))) unknown.push(T('more ingredients may be in {0}', part.trim()));
+    // a Taiwan name shared by several formulas: say so instead of trusting one of them
+    if (found && !tw && [...part].some(c => T2S_MAP.has(c)) && TW.options(part).some(x => x.ids.some(i => !found.includes(i))) && !unknown.length) unknown.push(T('more ingredients may be in {0}', part.trim()));
     if (found) { found.forEach(i => { if (!ING.has(i)) addIng(i, REMOTE_FLAGS[i] || ''); ids.add(i); }); return true; }
     if (fallback && key && !SALTS.test(key)) unknown.push(part.trim());
     return false;
@@ -1607,14 +1621,14 @@ const TW = (() => {
   const COMMON = new Set(['感冒', '感冒灵', '感冒药', '综合感冒', '胃肠药', '胃药', '止痛', '止咳', '咳嗽', '鼻炎', '过敏', '维他命', '维生素', '综合维他命', '葡萄糖', '生理食盐水', '健胃', '整肠', '软便', '安全', '保护', '卫生', '台湾', '永信', '强生', '生达', '信东', '井田', '中化', '杏辉', '东洋', '瑞士', '荣民', 'cough', 'cold', 'vitamin', 'taiwan', 'standard', 'johnson', 'swiss', 'pharmacy', 'morning', 'tablet', 'capsule', 'drug', 'name', 'dose']);
   const SALT_EN = /\b(hydrochloride|hcl|2hcl|sodium|potassium|maleate|sulfate|sulphate|phosphate|acetate|tartrate|monohydrate|dihydrate|trihydrate|hemihydrate|sesquihydrate|hydrate|hydrous|mesylate|mesilate|citrate|fumarate|succinate|anhydrous|micronized|hbr|hydrobromide|disodium|tosylate|besylate|besilate|nitrate|propionate|oxalate|bromide|chloride|exsiccated|dried|crystalline|dl|usp|jp|ep)\b/g;
   const ingId = raw => {                                       // official ingredient text to app ingredient ids
-    const known = [...new Set(findNames(raw).flatMap(h => h.ids))]; if (known.length) return known;
+    const known = [...new Set(findNames(raw).flatMap(h => h.ids))]; if (known.length) return known; const form = formIds(raw); if (form.length) return form;
     const id = norm(raw.replace(/\(.*$/, '')).replace(SALT_EN, ' ').replace(/\s+/g, ' ').trim() || norm(raw); if (!id) return [];
     ext.add(id); return [id];
   };
   function parse(text) {
     const [head, ings, prods] = text.split('\n\n'); if (!/^MEDEVENTS-TW1/.test(head)) throw Error('format'); date = head.split('|')[1] || '';
     const map = ings.split('\n').map(ingId);
-    const put = (k, i) => { if (!k || COMMON.has(k)) return; const a = byName.get(k); if (a) { if (!a.includes(i)) a.push(i); } else byName.set(k, [i]); };
+    const put = (k, i) => { if (!k) return; const a = byName.get(k); if (a) { if (!a.includes(i)) a.push(i); } else byName.set(k, [i]); };
     prods.split('\n').forEach((l, i) => { const [code, zh, en, ix] = l.split('|'); if (!ix) return; const ids = [...new Set(ix.split(',').flatMap(x => map[parseInt(x, 36)] || []))]; items[i] = { code, zh, en, ids, key: [...ids].sort().join() }; byCode.set(code, i);
       const z = zhCoreName(zh), e = enCoreName(en); if ([...z].length > 1) put(z, i); if (e.length > 3) put(e, i); });
   }
@@ -1628,7 +1642,12 @@ const TW = (() => {
   /* A typed or imported name. Whole-name matches only. */
   function byEntry(text) {
     if (!items.length) return null; const digits = text.normalize('NFKC').match(/\d+(?:\.\d+)?/g) || [];
-    for (const k of [zhCoreName(text), enCoreName(text)]) { const l = byName.get(k); if (l) { const p = pick(l, digits); if (p.item) return p.item; } } return null;
+    for (const k of [zhCoreName(text), enCoreName(text)]) { const l = !COMMON.has(k) && byName.get(k); if (l) { const p = pick(l, digits); if (p.item) return p.item; } } return null;
+  }
+  /* Products to choose from when one name covers different ingredients */
+  function options(text) {
+    if (!items.length) return []; const digits = text.normalize('NFKC').match(/\d+(?:\.\d+)?/g) || [];
+    for (const k of [zhCoreName(text), enCoreName(text)]) { const l = byName.get(k); if (l) { const p = pick(l, digits); return p.choices || [p.item]; } } return [];
   }
   /* Label text. Returns {item, how} when sure, {choices} when not, or null. */
   function byLabel(lines) {
@@ -1639,15 +1658,15 @@ const TW = (() => {
     if (good.length) return { item: good[0], how: 'code' };
     const found = new Map();                                   // name -> how strong
     for (const l of flat) {
-      const run = l.match(/[\u4e00-\u9fff]+/g) || []; for (const r of run) { const ch = [...r]; for (let n = Math.min(12, ch.length); n >= 2; n--) for (let i = 0; i + n <= ch.length; i++) { const k = ch.slice(i, i + n).join(''); if (byName.has(k) && (n > 2 || zhCoreName(l) === k)) found.set(k, Math.max(found.get(k) || 0, n * 2 + (i === 0 ? 1 : 0))); } }
-      const w = l.replace(/[\u4e00-\u9fff]+/g, ' ').split(/\s+/).filter(Boolean); for (let n = Math.min(4, w.length); n; n--) for (let i = 0; i + n <= w.length; i++) { const k = w.slice(i, i + n).join(' '); if (k.length > 4 && byName.has(k)) found.set(k, Math.max(found.get(k) || 0, k.length)); }
+      const run = l.match(/[\u4e00-\u9fff]+/g) || []; for (const r of run) { const ch = [...r]; for (let n = Math.min(12, ch.length); n >= 2; n--) for (let i = 0; i + n <= ch.length; i++) { const k = ch.slice(i, i + n).join(''); if (byName.has(k) && !COMMON.has(k) && (n > 2 || zhCoreName(l) === k)) found.set(k, Math.max(found.get(k) || 0, n * 2 + (i === 0 ? 1 : 0))); } }
+      const w = l.replace(/[\u4e00-\u9fff]+/g, ' ').split(/\s+/).filter(Boolean); for (let n = Math.min(4, w.length); n; n--) for (let i = 0; i + n <= w.length; i++) { const k = w.slice(i, i + n).join(' '); if (k.length > 4 && byName.has(k) && !COMMON.has(k)) found.set(k, Math.max(found.get(k) || 0, k.length)); }
     }
     const names = [...found].sort((a, b) => b[1] - a[1]).map(x => x[0]); if (!names.length) return coded.length ? { choices: coded } : null;
     // a Chinese and an English name that point to the same product settle it
     for (const a of names) for (const b of names) if (a !== b && CJK.test(a) && !CJK.test(b)) { const both = byName.get(a).filter(i => byName.get(b).includes(i)); if (both.length) { const p = pick(both, digits); if (p.item) return { ...p, how: 'name' }; } }
     const top = pick(byName.get(names[0]), digits); return top.item ? { ...top, how: 'name' } : top;
   }
-  return { load, byEntry, byLabel, isExt: k => ext.has(k), get size() { return items.length; }, get date() { return date; } };
+  return { load, byEntry, options, byLabel, isExt: k => ext.has(k), get size() { return items.length; }, get date() { return date; } };
 })();
 const licenseText = x => /^[AB]\d/.test(x.code) ? `藥${x.code[0] === 'A' ? '製' : '輸'}字第 ${x.code.slice(1)} 號` : '';
 
@@ -2109,6 +2128,8 @@ function medCard(m, info) {
     if (src && !findNames(m.drug).length) card.append(h('p', { className: 'soft small' }, T('Matched through {0}. Check this is right.', src.via.startsWith('wiki:') ? T('Chinese Wikipedia, read as {0}', src.via.slice(5)) : T(src.via))));
     if (info.official) card.append(h('p', { className: 'soft small' }, T('Ingredients from the Taiwan FDA list: {0}', [info.official.zh, licenseText(info.official)].filter(Boolean).join('，'))));
     const bare = info.ids.filter(i => { const g = ING.get(i); return g && !g.flags.size && !g.en.length && !g.zh.length; }); if (bare.length) card.append(h('p', { className: 'soft small' }, T('No built-in rules for {0}. Only FDA label text is searched.', bare.map(title).join(SEP()))));
+    const opts = info.unknown.length && !info.official ? TW.options(m.drug) : [];
+    if (opts.length && !link) card.append(h('div', { className: 'stack noprint' }, h('p', { className: 'small' }, 'More than one product has this name. Which one is it?'), ...opts.map(x => h('button', { className: 'choice', onclick: () => { const y = S.meds.find(z => z.id === m.id); y.drug = x.zh; y.ingredients = x.ids.map(showName).join(SEP()); x.ids.forEach(i => { if (!ING.has(i)) addIng(i); }); save(); draw(); online(); } }, x.zh + '（' + x.ids.map(showName).join('、') + '）'))));
     for (const u of info.unknown) { const g = tried.get(cleanName(u)); if (g === 'fail') card.append(h('p', { className: 'small' }, 'The name lookup could not be reached. Reload to try again.')); else if (g?.suggest) card.append(h('button', { className: 'noprint', onclick: () => { const x = S.meds.find(y => y.id === m.id); x.ingredients = [...info.ids, g.suggest].join(', '); save(); draw(); online(); } }, T('Did you mean {0}?', ING.has(g.suggest) ? showName(g.suggest) : g.suggest))); }
   }
   const ids = info?.ids || resolve(m).ids;
@@ -2239,7 +2260,8 @@ function candidates(nameLines, lines) {
   return [...n].sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 8);
 }
 const EXTRACT = /(?:流浸膏|浸膏粉?|提取物|萃取物|抽出物|粉末|粉)$/;
-const partIds = x => { if (ING.has(x)) return [x]; const l = findNames(x, { loose: true }); return (l.length ? l : findNames(norm(x).replace(EXTRACT, ''))).flatMap(h => h.ids); };
+const partIds = x => { if (ING.has(x)) return [x]; const strict = findNames(x).flatMap(h => h.ids); if (strict.length) return strict; const form = formIds(x); if (form.length) return form;
+  const l = findNames(x, { loose: true }); return (l.length ? l : findNames(norm(x).replace(EXTRACT, ''))).flatMap(h => h.ids); };
 /* One character off a known Chinese name, such as a misread 鹼. Only ever offered as a question. */
 function nearName(text) {
   const w = [...zhCore(text).replace(SALT_ZH, '')]; if (w.length < 4) return null; const ids = new Set();
@@ -2301,7 +2323,9 @@ async function identify(p) {
   }
   $('rawBox').open = true; $('ocrMsg').textContent = T('No known medicine name found. Pick the name from the text and type it below.');
 }
-async function fillFrom(lines) { const turn = job; await TW.load(); if (turn !== job) return; const p = parseLabel(lines), tw = TW.byLabel(lines), own = resolve(blank({ drug: p.drug || '', ingredients: p.ingredients || '' })).ids; for (const k of COLS) if (p[k]) $('f_' + k).value = p[k]; showKnown(); showFound(p.cands?.length && !p.ingredients ? { drug: p.drug, guess: true, parts: p.cands.filter(c => !norm(p.drug || '').includes(norm(c))) } : p); $('trAll').href = 'https://translate.google.com/?sl=auto&tl=' + (LANG === 'zh' ? 'zh-TW' : 'en') + '&op=translate&text=' + encodeURIComponent(lines.join('\n').slice(0, 1800)); if (tw?.item && (tw.how === 'code' || !own.length || own.some(i => tw.item.ids.includes(i)))) useOfficial(tw.item, tw.how, p); else if (tw?.choices && !own.length) offerChoices(tw.choices); else if (S.online && p.cands?.length && !p.ingredients) identify(p); else if (!p.drug) { $('rawBox').open = true; $('ocrMsg').textContent = T('No known medicine name found. Pick the name from the text and type it below.'); } }
+async function fillFrom(lines) { const turn = job; await TW.load(); if (turn !== job) return; const p = parseLabel(lines), tw = TW.byLabel(lines), own = resolve(blank({ drug: p.drug || '', ingredients: p.ingredients || '' })).ids; for (const k of COLS) if (p[k]) $('f_' + k).value = p[k]; showKnown(); showFound(p.cands?.length && !p.ingredients ? { drug: p.drug, guess: true, parts: p.cands.filter(c => !norm(p.drug || '').includes(norm(c))) } : p); $('trAll').href = 'https://translate.google.com/?sl=auto&tl=' + (LANG === 'zh' ? 'zh-TW' : 'en') + '&op=translate&text=' + encodeURIComponent(lines.join('\n').slice(0, 1800)); const agreed = tw?.how === 'name' && p.drug && own.length && own.length === tw.item.ids.length && own.every(i => tw.item.ids.includes(i));   // already known under the name on the label
+  const listed = p.ingredients ? [...new Set((p.parts || []).flatMap(partIds))] : [], other = tw?.how === 'name' && listed.some(i => !tw.item.ids.includes(i));   // the label's own ingredients say it is a different product
+  if (tw?.item && !agreed && !other && (tw.how === 'code' || !own.length || own.some(i => tw.item.ids.includes(i)))) useOfficial(tw.item, tw.how, p); else if (tw?.choices && !own.length) offerChoices(tw.choices); else if (S.online && p.cands?.length && !p.ingredients) identify(p); else if (!p.drug) { $('rawBox').open = true; $('ocrMsg').textContent = T('No known medicine name found. Pick the name from the text and type it below.'); } }
 
 $('sheetForm').onsubmit = e => { e.preventDefault(); openSheet(); };
 $('openFile').onclick = () => $('file').click(); $('openPhoto').onclick = () => $('photo').click(); $('typeOne').onclick = () => edit(); $('print').onclick = () => print();
